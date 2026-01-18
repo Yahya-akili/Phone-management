@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+       
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+       
+        /* Header/Logo Section */
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(179, 150, 150, 0.1);
+        }
+       
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+       
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #4fc3f7;
+        }
+       
+        .website-name {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+       
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+       
+        /* Main container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+       
+        /* Section 1: Phone Input Form */
+        .section-title {
+            font-size: 1.8rem;
+            color: #1a237e;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+       
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+       
+        .form-group {
+            margin-bottom: 20px;
+        }
+       
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+       
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+       
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+       
+        input:focus, select:focus, textarea:focus {
+            border-color: #3949ab;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(57, 73, 171, 0.2);
+        }
+       
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+       
+        .btn {
+            background-color: #3949ab;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+       
+        .btn:hover {
+            background-color: #1a237e;
+        }
+       
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+       
+        .btn-secondary:hover {
+            background-color: #545b62;
+        }
+       
+        .btn-danger {
+            background-color: #e53935;
+        }
+       
+        .btn-danger:hover {
+            background-color: #c62828;
+        }
+       
+        .btn-success {
+            background-color: #388e3c;
+        }
+       
+        .btn-success:hover {
+            background-color: #2e7d32;
+        }
+       
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+       
+        .search-container input {
+            flex: 1;
+        }
+       
+        /* Section 2: To-Do List */
+        .todo-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+       
+        .todo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+       
+        .stats {
+            display: flex;
+            gap: 20px;
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+       
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+       
+        .stat-value {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1a237e;
+        }
+       
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+       
+        .todo-list {
+            list-style: none;
+        }
+       
+        .todo-item {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3949ab;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+       
+        .todo-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+        }
+       
+        .todo-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+       
+        .phone-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a237e;
+        }
+       
+        .phone-price {
+            font-size: 1.3rem;
+            color: #388e3c;
+            font-weight: 700;
+        }
+       
+        .phone-specs {
+            margin: 15px 0;
+            color: #555;
+            line-height: 1.5;
+        }
+       
+        .phone-brand {
+            display: inline-block;
+            background-color: #e3f2fd;
+            color: #1a237e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+       
+        .todo-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+       
+        .todo-actions button {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+       
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+       
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+       
+        /* Section 3: Footer */
+        .footer {
+            background-color: #1a237e;
+            color: white;
+            padding: 40px 30px;
+            margin-top: 40px;
+        }
+       
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+       
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #4fc3f7;
+        }
+       
+        .footer-links {
+            list-style: none;
+        }
+       
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+       
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+       
+        .footer-links a:hover {
+            color: #4fc3f7;
+        }
+       
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+       
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+       
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+       
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+       
+        .modal-title {
+            font-size: 1.5rem;
+            color: #1a237e;
+            font-weight: 700;
+        }
+       
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+       
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+           
+            .todo-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+           
+            .stats {
+                width: 100%;
+                justify-content: space-between;
+            }
+           
+            .search-container {
+                flex-direction: column;
+            }
+        }
+       
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #388e3c;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1001;
+            align-items: center;
+            gap: 10px;
+        }
+       
+        .notification.error {
+            background-color: #e53935;
+        }
+    </style>
+</head>
+<body>
+    <!-- Section 1: Header with Logo -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <div>
+                <div class="website-name">Phone Management System</div>
+                <div class="tagline">Add and manage phones that sync with Akili Mobile Phone</div>
+            </div>
+        </div>
+    </header>
+   
+    <div class="container">
+        <!-- Section 1: Phone Input Form with Search -->
+        <section id="phone-input">
+            <h2 class="section-title">Add New Phone</h2>
+            <div class="form-container">
+                <form id="phoneForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phoneName"><i class="fas fa-mobile-alt"></i> Phone Name *</label>
+                            <input type="text" id="phoneName" placeholder="e.g., Samsung Galaxy S24" required>
+                        </div>
+                       
+                        <div class="form-group">
+                            <label for="phoneBrand"><i class="fas fa-tag"></i> Brand *</label>
+                            <select id="phoneBrand" required>
+                                <option value="">Select Brand</option>
+                                <option value="Samsung">Samsung</option>
+                                <option value="iPhone">iPhone</option>
+                                <option value="Tecno">Tecno</option>
+                                <option value="Infinix">Infinix</option>
+                                <option value="Huawei">Huawei</option>
+                                <option value="Google Pixel">Google Pixel</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                   
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phonePrice"><i class="fas fa-money-bill-wave"></i> Price (TZS) *</label>
+                            <input type="number" id="phonePrice" placeholder="e.g., 2,500,000" step="0.01" min="0" required>
+                        </div>
+                       
+                        <div class="form-group">
+                            <label for="phoneImage"><i class="fas fa-image"></i> Image URL</label>
+                            <input type="url" id="phoneImage" placeholder="https://example.com/phone-image.jpg">
+                        </div>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="phoneSpecs"><i class="fas fa-list-alt"></i> Specifications *</label>
+                        <textarea id="phoneSpecs" placeholder="Enter phone specifications (one per line)" required></textarea>
+                    </div>
+                   
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-plus-circle"></i> Add Phone
+                        </button>
+                        <button type="button" id="clearForm" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Clear Form
+                        </button>
+                    </div>
+                </form>
+               
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search phones by name, brand, or specifications...">
+                    <button type="button" id="searchBtn" class="btn">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                    <button type="button" id="resetSearch" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+       
+        <!-- Section 2: To-Do List with CRUD operations -->
+        <section id="todo-list">
+            <h2 class="section-title">Phone Management List</h2>
+            <div class="todo-container">
+                <div class="todo-header">
+                    <div>
+                        <h3>Manage Your Phone List</h3>
+                        <p>All phones added here will sync with Akili Mobile Phone</p>
+                    </div>
+                   
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="totalPhones">0</span>
+                            <span class="stat-label">Total Phones</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="totalValue">TZS 0</span>
+                            <span class="stat-label">Total Value</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="avgPrice">TZS 0</span>
+                            <span class="stat-label">Avg. Price</span>
+                        </div>
+                    </div>
+                </div>
+               
+                <ul class="todo-list" id="phoneList">
+                    <!-- Phone items will be dynamically added here -->
+                    <li class="empty-state">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>No phones added yet</h3>
+                        <p>Start by adding a phone using the form above.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </div>
+   
+    <!-- Section 3: Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Phone Management System</h3>
+                <p>A comprehensive system to manage your phone inventory. All phones added here will be available on the Akili Mobile Phone.</p>
+                <div class="social-icons" style="margin-top: 15px;">
+                    <i class="fab fa-facebook" style="font-size: 1.5rem; margin-right: 15px; cursor: pointer;"></i>
+                    <i class="fab fa-twitter" style="font-size: 1.5rem; margin-right: 15px; cursor: pointer;"></i>
+                    <i class="fab fa-instagram" style="font-size: 1.5rem; margin-right: 15px; cursor: pointer;"></i>
+                    <i class="fab fa-youtube" style="font-size: 1.5rem; cursor: pointer;"></i>
+                </div>
+            </div>
+           
+            <div class="footer-column">
+                <h3>Quick Actions</h3>
+                <ul class="footer-links">
+                    <li><a href="#" id="footerAddPhone"><i class="fas fa-plus"></i> Add New Phone</a></li>
+                    <li><a href="#" id="footerViewAll"><i class="fas fa-list"></i> View All Phones</a></li>
+                    <li><a href="#" id="footerClearAll"><i class="fas fa-trash"></i> Clear All Phones</a></li>
+                    <li><a href="#" id="footerExport"><i class="fas fa-file-export"></i> Export Data</a></li>
+                </ul>
+            </div>
+           
+            <div class="footer-column">
+                <h3>Contact Support</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Yuthliq, Zanzibar</li>
+                    <li><i class="fas fa-phone"></i> +255 777777262</li>
+                    <li><i class="fas fa-envelope"></i> yahyaabdallah57@gmail.com</li>
+                    <li><i class="fas fa-clock"></i> 24/7 Support Available</li>
+                </ul>
+            </div>
+           
+            <div class="footer-column">
+                <h3>Sync Status</h3>
+                <p>Data is automatically synced with the Akili Mobile Phone.</p>
+                <div id="syncStatus" style="margin-top: 15px; padding: 10px; background-color: rgba(255,255,255,0.1); border-radius: 5px;">
+                    <i class="fas fa-sync-alt"></i> <span id="syncText">Last synced: Just now</span>
+                </div>
+            </div>
+        </div>
+       
+        <div class="copyright">
+            <p>&copy; 2026 Phone Management System. All rights reserved. | Part of the Akili Mobile Phone</p>
+        </div>
+    </footer>
+   
+    <!-- Edit Phone Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Phone Details</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editName">Phone Name</label>
+                    <input type="text" id="editName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBrand">Brand</label>
+                    <select id="editBrand" required>
+                        <option value="Samsung">Samsung</option>
+                        <option value="iPhone">iPhone</option>
+                        <option value="Tecno">Tecno</option>
+                        <option value="Infinix">Infinix</option>
+                        <option value="Huawei">Huawei</option>
+                        <option value="Google Pixel">Google Pixel</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editPrice">Price (TZS)</label>
+                    <input type="number" id="editPrice" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="editImage">Image URL</label>
+                    <input type="url" id="editImage" placeholder="https://example.com/phone-image.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="editSpecs">Specifications</label>
+                    <textarea id="editSpecs" required></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+   
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Phone added successfully!</span>
+    </div>
+   
+    <script>
+        // API endpoint configuration
+        const API_URL = 'api.php'; // Change this to your actual API endpoint
+       
+        // Phone data storage
+        let phones = [];
+        let searchTerm = '';
+       
+        // DOM Elements
+        const phoneForm = document.getElementById('phoneForm');
+        const phoneList = document.getElementById('phoneList');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const resetSearch = document.getElementById('resetSearch');
+        const clearFormBtn = document.getElementById('clearForm');
+        const editModal = document.getElementById('editModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelEdit = document.getElementById('cancelEdit');
+        const editForm = document.getElementById('editForm');
+        const notification = document.getElementById('notification');
+       
+        // Format TZS currency with comma separators
+        function formatTZS(amount) {
+            return 'TZS ' + parseFloat(amount).toLocaleString('en-TZ', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+       
+        // API Functions
+        async function fetchPhones() {
+            try {
+                const url = searchTerm ? `${API_URL}?search=${encodeURIComponent(searchTerm)}` : API_URL;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Failed to fetch phones');
+                phones = await response.json();
+                renderPhoneList();
+                updateStats();
+            } catch (error) {
+                console.error('Error fetching phones:', error);
+                showNotification('Failed to load phones. Please try again.', true);
+            }
+        }
+       
+        async function addPhoneToDB(phoneData) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(phoneData)
+                });
+               
+                const result = await response.json();
+               
+                if (!response.ok) {
+                    throw new Error(result.error || 'Failed to add phone');
+                }
+               
+                return result;
+            } catch (error) {
+                console.error('Error adding phone:', error);
+                throw error;
+            }
+        }
+       
+        async function updatePhoneInDB(id, phoneData) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ id, ...phoneData })
+                });
+               
+                const result = await response.json();
+               
+                if (!response.ok) {
+                    throw new Error(result.error || 'Failed to update phone');
+                }
+               
+                return result;
+            } catch (error) {
+                console.error('Error updating phone:', error);
+                throw error;
+            }
+        }
+       
+        async function deletePhoneFromDB(id) {
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ id })
+                });
+               
+                const result = await response.json();
+               
+                if (!response.ok) {
+                    throw new Error(result.error || 'Failed to delete phone');
+                }
+               
+                return result;
+            } catch (error) {
+                console.error('Error deleting phone:', error);
+                throw error;
+            }
+        }
+       
+        // Update sync status
+        function updateSyncStatus() {
+            const syncText = document.getElementById('syncText');
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            syncText.textContent = `Last synced: ${timeString}`;
+        }
+       
+        // Show notification
+        function showNotification(message, isError = false) {
+            const notificationText = document.getElementById('notificationText');
+            notificationText.textContent = message;
+           
+            if (isError) {
+                notification.classList.add('error');
+            } else {
+                notification.classList.remove('error');
+            }
+           
+            notification.style.display = 'flex';
+           
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+       
+        // Update statistics
+        function updateStats() {
+            const totalPhones = document.getElementById('totalPhones');
+            const totalValue = document.getElementById('totalValue');
+            const avgPrice = document.getElementById('avgPrice');
+           
+            totalPhones.textContent = phones.length;
+           
+            const total = phones.reduce((sum, phone) => sum + parseFloat(phone.price), 0);
+            totalValue.textContent = formatTZS(total);
+           
+            const avg = phones.length > 0 ? total / phones.length : 0;
+            avgPrice.textContent = formatTZS(avg);
+        }
+       
+        // Render phone list
+        function renderPhoneList() {
+            phoneList.innerHTML = '';
+           
+            if (phones.length === 0) {
+                phoneList.innerHTML = `
+                    <li class="empty-state">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>No phones found</h3>
+                        <p>${searchTerm ? 'Try a different search term' : 'Start by adding a phone using the form above.'}</p>
+                    </li>
+                `;
+                return;
+            }
+           
+            phones.forEach(phone => {
+                const phoneItem = document.createElement('li');
+                phoneItem.className = 'todo-item';
+                phoneItem.dataset.id = phone.id;
+               
+                // Format specs for display
+                const specsList = phone.specs.split('\n').map(spec => `<div>• ${spec}</div>`).join('');
+               
+                // Check if image exists
+                const imageContent = phone.image_url ?
+                    `<img src="${phone.image_url}" alt="${phone.name}" style="max-width: 100px; border-radius: 5px; margin-bottom: 10px;">` :
+                    '';
+               
+                phoneItem.innerHTML = `
+                    ${imageContent}
+                    <div class="todo-header-row">
+                        <div>
+                            <h3 class="phone-name">${phone.name}</h3>
+                            <span class="phone-brand">${phone.brand}</span>
+                        </div>
+                        <div class="phone-price">${formatTZS(phone.price)}</div>
+                    </div>
+                    <div class="phone-specs">${specsList}</div>
+                    <div style="color: #666; font-size: 0.9rem; margin-top: 10px;">
+                        <i class="far fa-calendar"></i> Added: ${new Date(phone.created_at).toLocaleDateString()}
+                    </div>
+                    <div class="todo-actions">
+                        <button class="btn edit-btn" data-id="${phone.id}">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-danger delete-btn" data-id="${phone.id}">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                        <button class="btn btn-success sync-btn" data-id="${phone.id}">
+                            <i class="fas fa-sync-alt"></i> Sync to Website
+                        </button>
+                    </div>
+                `;
+               
+                phoneList.appendChild(phoneItem);
+            });
+           
+            // Add event listeners to buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    editPhone(id);
+                });
+            });
+           
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    deletePhone(id);
+                });
+            });
+           
+            document.querySelectorAll('.sync-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    syncPhone(id);
+                });
+            });
+           
+            updateStats();
+        }
+       
+        // Add new phone
+        async function addPhone(name, brand, price, image_url, specs) {
+            try {
+                const phoneData = {
+                    name,
+                    brand,
+                    price: parseFloat(price),
+                    image_url,
+                    specs
+                };
+               
+                await addPhoneToDB(phoneData);
+                await fetchPhones(); // Refresh the list
+                showNotification(`"${name}" added successfully!`);
+                updateSyncStatus();
+            } catch (error) {
+                showNotification(`Failed to add phone: ${error.message}`, true);
+            }
+        }
+       
+        // Edit phone
+        // Updated editPhone function to handle ID properly
+function editPhone(id) {
+    const phone = phones.find(p => p.id === id);
+    if (!phone) return;
+    
+    // Debug log
+    console.log('Editing phone ID:', id);
+    console.log('Phone data:', phone);
+    
+    // Ensure all fields are populated
+    document.getElementById('editId').value = phone.id;
+    document.getElementById('editName').value = phone.name || '';
+    document.getElementById('editBrand').value = phone.brand || 'Samsung';
+    document.getElementById('editPrice').value = parseFloat(phone.price) || 0;
+    document.getElementById('editImage').value = phone.image_url || '';
+    document.getElementById('editSpecs').value = phone.specs || '';
+    
+    editModal.style.display = 'flex';
+}
+
+// Updated updatePhone function with better error handling
+async function updatePhone(id, name, brand, price, image_url, specs) {
+    try {
+        // Validate inputs
+        if (!id || !name || !brand || !price || !specs) {
+            throw new Error('Missing required fields');
+        }
+        
+        const phoneData = {
+            id: parseInt(id), // Ensure ID is an integer
+            name: name,
+            brand: brand,
+            price: parseFloat(price),
+            image_url: image_url || '',
+            specs: specs
+        };
+        
+        console.log('Sending update data:', phoneData);
+        
+        const response = await fetch(API_URL, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(phoneData)
+        });
+        
+        const result = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(result.error || 'Failed to update phone');
+        }
+        
+        console.log('Update response:', result);
+        
+        // Refresh the phone list
+        await fetchPhones();
+        
+        showNotification(`"${name}" updated successfully!`);
+        updateSyncStatus();
+        editModal.style.display = 'none';
+        
+    } catch (error) {
+        console.error('Update error details:', error);
+        showNotification(`Failed to update phone: ${error.message}`, true);
+    }
+}
+
+       
+        // Delete phone
+        async function deletePhone(id) {
+            if (!confirm('Are you sure you want to delete this phone?')) return;
+           
+            try {
+                await deletePhoneFromDB(id);
+                await fetchPhones(); // Refresh the list
+                showNotification(`Phone deleted successfully!`);
+                updateSyncStatus();
+            } catch (error) {
+                showNotification(`Failed to delete phone: ${error.message}`, true);
+            }
+        }
+       
+        // Sync phone to main website (simulated)
+        function syncPhone(id) {
+            const phone = phones.find(p => p.id === id);
+            if (!phone) return;
+           
+            // In a real application, this would send data to the main website
+            // For this demo, we'll just show a notification
+            showNotification(`"${phone.name}" synced to Mobile Phone Hub website!`);
+        }
+       
+        // Search phones
+        function searchPhones() {
+            searchTerm = searchInput.value.trim();
+            fetchPhones();
+        }
+       
+        // Clear search
+        function clearSearch() {
+            searchInput.value = '';
+            searchTerm = '';
+            fetchPhones();
+        }
+       
+        // Clear form
+        function clearForm() {
+            phoneForm.reset();
+        }
+       
+        // Export data
+        function exportData() {
+            const dataStr = JSON.stringify(phones, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+           
+            const exportFileDefaultName = 'phone-data.json';
+           
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+           
+            showNotification('Phone data exported successfully!');
+        }
+       
+        // Clear all phones
+        async function clearAllPhones() {
+            if (phones.length === 0) {
+                showNotification('No phones to clear!', true);
+                return;
+            }
+           
+            if (!confirm('Are you sure you want to delete ALL phones? This action cannot be undone.')) return;
+           
+            try {
+                // Delete all phones one by one
+                for (const phone of phones) {
+                    await deletePhoneFromDB(phone.id);
+                }
+               
+                await fetchPhones(); // Refresh the list
+                showNotification('All phones cleared successfully!');
+                updateSyncStatus();
+            } catch (error) {
+                showNotification(`Failed to clear all phones: ${error.message}`, true);
+            }
+        }
+       
+        // Event Listeners
+        phoneForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+           
+            const name = document.getElementById('phoneName').value.trim();
+            const brand = document.getElementById('phoneBrand').value;
+            const price = document.getElementById('phonePrice').value;
+            const image_url = document.getElementById('phoneImage').value.trim();
+            const specs = document.getElementById('phoneSpecs').value.trim();
+           
+            if (!name || !brand || !price || !specs) {
+                showNotification('Please fill in all required fields!', true);
+                return;
+            }
+           
+            addPhone(name, brand, price, image_url, specs);
+            phoneForm.reset();
+        });
+       
+        clearFormBtn.addEventListener('click', clearForm);
+       
+        searchBtn.addEventListener('click', searchPhones);
+       
+        resetSearch.addEventListener('click', clearSearch);
+       
+        searchInput.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchPhones();
+            }
+        });
+       
+        // Edit modal events
+        closeModal.addEventListener('click', function() {
+            editModal.style.display = 'none';
+        });
+       
+        cancelEdit.addEventListener('click', function() {
+            editModal.style.display = 'none';
+        });
+       
+        editForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+           
+            const id = parseInt(document.getElementById('editId').value);
+            const name = document.getElementById('editName').value.trim();
+            const brand = document.getElementById('editBrand').value;
+            const price = document.getElementById('editPrice').value;
+            const image_url = document.getElementById('editImage').value.trim();
+            const specs = document.getElementById('editSpecs').value.trim();
+           
+            updatePhone(id, name, brand, price, image_url, specs);
+        });
+       
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === editModal) {
+                editModal.style.display = 'none';
+            }
+        });
+       
+        // Footer actions
+        document.getElementById('footerAddPhone').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('phoneName').focus();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+       
+        document.getElementById('footerViewAll').addEventListener('click', function(e) {
+            e.preventDefault();
+            clearSearch();
+            window.scrollTo({
+                top: document.getElementById('todo-list').offsetTop - 20,
+                behavior: 'smooth'
+            });
+        });
+       
+        document.getElementById('footerClearAll').addEventListener('click', function(e) {
+            e.preventDefault();
+            clearAllPhones();
+        });
+       
+        document.getElementById('footerExport').addEventListener('click', function(e) {
+            e.preventDefault();
+            exportData();
+        });
+       
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchPhones();
+            updateSyncStatus();
+           
+            // Auto-refresh every 30 seconds
+            setInterval(fetchPhones, 30000);
+            setInterval(updateSyncStatus, 30000);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
